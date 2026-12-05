@@ -2,7 +2,7 @@ import {mkdir,copyFile,readFile,writeFile} from 'node:fs/promises';
 import {resolve} from 'node:path';
 const root=resolve(import.meta.dirname);const out=resolve(root,'dist');
 await mkdir(out,{recursive:true});
-const files=['index.html','styles.css','app.css','app.js','graph.js','navigation.js','navigation.css','research.js','research.json','reading.css','academic-projects.js','portfolio-projects-data.js','projects.css','jobs.js','jobs-data.json','jobs.css','products.js','products-data.json','products.css','cv-vault.js','masters.js','masters-data.js','masters.css','agriculture.js','agriculture-data.js','agriculture.css','sections.js','manual-agriculture.js','us-agriculture-masters.js','us-training-programs.js','food-fairs.js','state.js','data.json','favicon.svg','.nojekyll'];
+const files=['index.html','styles.css','app.css','app.js','graph.js','navigation.js','navigation.css','research.js','research.json','reading.css','academic-projects.js','portfolio-projects-data.js','projects.css','jobs.js','jobs-data.json','jobs.css','products.js','products-data.json','products.css','cv-vault.js','masters.js','masters-data.js','masters.css','agriculture.js','agriculture-data.js','agriculture.css','sections.js','manual-agriculture.js','us-agriculture-masters.js','us-training-programs.js','eu-training-programs.js','food-fairs.js','state.js','data.json','favicon.svg','.nojekyll'];
 const data=JSON.parse(await readFile(resolve(root,'data.json'),'utf8'));
 const jobs=JSON.parse(await readFile(resolve(root,'jobs-data.json'),'utf8'));
 const products=JSON.parse(await readFile(resolve(root,'products-data.json'),'utf8'));

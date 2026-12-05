@@ -32,3 +32,33 @@ test('published courses have distinct IDs, explicit production content and offic
   assert.ok(p.sources.length);for(const u of [p.programUrl,p.applicationUrl,...p.sources.map(s=>s[1])])assert.equal(new URL(u).protocol,'https:');
  }
 });
+
+import {EU_TRAINING_PROGRAMS,euTrainingHref} from './eu-training-programs.js';
+test('Europe catalog retains countries, filters country and keeps its private records separate',()=>{
+ const seeds=[{...catalog[0],id:'eu-one',country:'İtalya',usState:'Toscana',city:'Siena'},{...catalog[0],id:'eu-two',country:'İspanya',usState:'La Rioja',city:'Logroño'}];
+ const s=createStore({storage:null});s.saveUSTrainingProgram('course-test',{notes:'ABD özel'});s.saveEUTrainingProgram('eu-one',{notes:'Avrupa özel',deleted:true});
+ assert.equal(mergeUSAgriPrograms(s.getState().euTrainingPrograms,seeds).length,1);
+ const copy=createStore({storage:null});copy.importBackup(s.exportBackup());copy.saveEUTrainingProgram('eu-one',{deleted:false});
+ const rows=mergeUSAgriPrograms(copy.getState().euTrainingPrograms,seeds);assert.equal(rows[0].country,'İtalya');
+ assert.equal(filterUSAgriPrograms(rows,{country:'İspanya',usState:'all',application:'all'}).length,1);
+ assert.equal(copy.getState().usTrainingPrograms[0].notes,'ABD özel');
+ const html=renderUSAgricultureMasters(null,[],{country:'all',usState:'all',application:'all'},new Set(),{},{training:true,europe:true,catalog:seeds,href:euTrainingHref});
+ assert.match(html,/Avrupa’da şarap/);assert.match(html,/usm-filter-country/);assert.match(html,/İtalya/);assert.ok(!html.includes('YALNIZ ABD'));
+ const old=copy.exportBackup();delete old.state.euTrainingPrograms;copy.importBackup(old);assert.deepEqual(copy.getState().euTrainingPrograms,[]);
+});
+test('card creation is a dialog in edit mode and card menus are absent outside edit mode',()=>{
+ const card={id:'europe-card',title:'Avrupa’da şarap ve büyükbaş eğitimleri',description:'',notes:''};
+ const normal=renderManualAgriculture([card]);assert.match(normal,/study=eu-training/);assert.ok(!normal.includes('manual-card-menu'));assert.ok(!normal.includes('card-add-open'));
+ const editing=renderManualAgriculture([card],'agriculture',true);assert.match(editing,/<dialog id="card-add-dialog"/);assert.match(editing,/agriculture-card-description/);assert.match(editing,/manual-card-menu/);
+ assert.ok(editing.indexOf('card-add-open')<editing.indexOf('data-action="cards-edit"'));
+ assert.match(renderManualAgriculture([{...card,title:'Başka başlık',euTrainingLink:true}]),/study=eu-training/);
+});
+
+test('Europe public catalog includes country, teaching language and verified source URLs',()=>{
+ assert.equal(new Set(EU_TRAINING_PROGRAMS.map(p=>p.id)).size,EU_TRAINING_PROGRAMS.length);
+ assert.ok(EU_TRAINING_PROGRAMS.some(p=>p.country==='İtalya'));assert.ok(EU_TRAINING_PROGRAMS.some(p=>p.country==='İspanya'));
+ for(const p of EU_TRAINING_PROGRAMS){
+  for(const key of ['country','usState','city','language','entry','transition','timing','format','duration','content'])assert.ok(p[key],p.id+' '+key);
+  assert.ok(p.sources.length);for(const u of [p.programUrl,p.applicationUrl,...p.sources.map(s=>s[1])])assert.ok(['https:','http:'].includes(new URL(u).protocol));
+ }
+});
