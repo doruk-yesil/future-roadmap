@@ -1,4 +1,4 @@
-import {isUSTrainingCard,usTrainingHref} from './us-training-programs.js?v=20261205-training';
+import {isUSTrainingCard,usTrainingHref} from './us-training-programs.js?v=20261205-training-final';
 import {FOOD_FAIRS} from './food-fairs.js?v=3.8.0';
 import {isUSAgricultureMasterCard,usAgricultureMastersHref} from './us-agriculture-masters.js?v=20261205-training';
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
