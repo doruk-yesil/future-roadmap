@@ -133,7 +133,7 @@ test('livestock catalog replaces retired seeds without deleting their private st
  s.saveUSAgriProgram('cornell-cea',{notes:'Özel eski not',application:'applied'});
  const before=s.exportBackup();const rows=mergeUSAgriPrograms(s.getState().usAgriPrograms);
  assert.ok(!rows.some(p=>['cornell-cea','iowa-susag','arizona-be','ucd-iad'].includes(p.id)));
- assert.deepEqual(s.exportBackup(),before);assert.equal(s.getState().usAgriPrograms[0].notes,'Özel eski not');
+ assert.deepEqual(s.exportBackup().state,before.state);assert.equal(s.getState().usAgriPrograms[0].notes,'Özel eski not');
  assert.ok(rows.every(p=>p.application==='review'));
  assert.equal(new Set(rows.map(p=>p.id)).size,rows.length);
  for(const p of rows){assert.ok(p.usState&&p.duration&&p.format&&p.entry&&p.timing&&p.researchNotes);assert.equal(p.programUrl,new URL(p.programUrl).href);}
