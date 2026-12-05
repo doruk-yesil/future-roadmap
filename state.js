@@ -9,7 +9,7 @@ let taskSequence = 0;
 const now = () => new Date().toISOString();
 const clone = value => JSON.parse(JSON.stringify(value));
 const fail = message => { throw new Error(message); };
-const freshState = () => ({ version: 1, nodes: {}, tasks: [], jobs: [], jobCountries: [], agricultureCards: [], foodCards: [], usAgriPrograms: [], updatedAt: now() });
+const freshState = () => ({ version: 1, nodes: {}, tasks: [], jobs: [], jobCountries: [], agricultureCards: [], foodCards: [], usAgriPrograms: [], usTrainingPrograms: [], updatedAt: now() });
 
 function object(value, label) {
   if (!value || typeof value !== 'object' || Array.isArray(value) ||
@@ -117,8 +117,8 @@ function manualJob(value) {
 }
 
 function agricultureCard(value){
- keys(value,['id','title','description','notes','hidden','masterLink'],'Tarım kartı');
- return {...(value.masterLink!==undefined?{masterLink:boolean(value.masterLink,'Master bağlantısı')}:{}),...(value.hidden!==undefined?{hidden:boolean(value.hidden,'Gizli kart')}:{}),id:identifier(value.id),title:string(value.title,200,'Kart başlığı',false).trim(),description:string(value.description??'',50000,'Açıklama'),notes:string(value.notes??'',20000,'Not')};
+ keys(value,['id','title','description','notes','hidden','masterLink','trainingLink'],'Tarım kartı');
+ return {...(value.trainingLink!==undefined?{trainingLink:boolean(value.trainingLink,'Eğitim bağlantısı')}:{}),...(value.masterLink!==undefined?{masterLink:boolean(value.masterLink,'Master bağlantısı')}:{}),...(value.hidden!==undefined?{hidden:boolean(value.hidden,'Gizli kart')}:{}),id:identifier(value.id),title:string(value.title,200,'Kart başlığı',false).trim(),description:string(value.description??'',50000,'Açıklama'),notes:string(value.notes??'',20000,'Not')};
 }
 
 const USM_FIELDS=['school','program','country','usState','city','location','area','duration','application','description','notes','researchNotes','format','entry','transition','timing','contact','programUrl','applicationUrl'];
@@ -136,7 +136,7 @@ function usAgriProgram(value){
 }
 
 function validateState(value, validNodeIds) {
-  keys(value, ['version', 'nodes', 'tasks', 'jobs', 'jobCountries', 'agricultureCards', 'foodCards', 'usAgriPrograms', 'updatedAt'], 'Durum');
+  keys(value, ['version', 'nodes', 'tasks', 'jobs', 'jobCountries', 'agricultureCards', 'foodCards', 'usAgriPrograms', 'usTrainingPrograms', 'updatedAt'], 'Durum');
   if (value.version !== 1) fail('Bu yedek sürümü desteklenmiyor.');
   object(value.nodes, 'Kartlar');
   if (Object.keys(value.nodes).length > MAX_ITEMS || !Array.isArray(value.tasks) || value.tasks.length > MAX_ITEMS) fail('Yedekte çok fazla kart veya görev var.');
@@ -166,9 +166,11 @@ function validateState(value, validNodeIds) {
   if(agricultureCards.length>MAX_ITEMS||new Set(agricultureCards.map(c=>c.id)).size!==agricultureCards.length)fail('Tarım kartları geçersiz.');
   const foodCards=(value.foodCards??[]).map(agricultureCard);
   if(foodCards.length>MAX_ITEMS||new Set(foodCards.map(c=>c.id)).size!==foodCards.length)fail('Gıda kartları geçersiz.');
+  const usTrainingPrograms=(value.usTrainingPrograms??[]).map(usAgriProgram);
+  if(usTrainingPrograms.length>MAX_ITEMS||new Set(usTrainingPrograms.map(p=>p.id)).size!==usTrainingPrograms.length)fail('Eğitim kayıtları geçersiz.');
   const usAgriPrograms=(value.usAgriPrograms??[]).map(usAgriProgram);
   if(usAgriPrograms.length>MAX_ITEMS||new Set(usAgriPrograms.map(p=>p.id)).size!==usAgriPrograms.length)fail('Master kayıtları geçersiz.');
-  return { version: 1, nodes, tasks, jobs, jobCountries, agricultureCards, foodCards, usAgriPrograms, updatedAt: date(value.updatedAt, 'Güncelleme tarihi') };
+  return { version: 1, nodes, tasks, jobs, jobCountries, agricultureCards, foodCards, usAgriPrograms, usTrainingPrograms, updatedAt: date(value.updatedAt, 'Güncelleme tarihi') };
 }
 
 export function createStore(options = {}) {
@@ -259,7 +261,7 @@ export function createStore(options = {}) {
       commit({...clone(state),agricultureCards:[...state.agricultureCards,card]});return clone(card);
     },
     updateAgricultureCard(id,patch){
-      keys(patch,['title','description','notes','hidden','masterLink'],'Kart değişikliği');
+      keys(patch,['title','description','notes','hidden','masterLink','trainingLink'],'Kart değişikliği');
       if(!state.agricultureCards.some(c=>c.id===id))fail('Kart bulunamadı.');
       return commit({...clone(state),agricultureCards:state.agricultureCards.map(c=>c.id===id?agricultureCard({...c,...patch}):c)});
     },
@@ -271,7 +273,7 @@ export function createStore(options = {}) {
       commit({...clone(state),foodCards:[...state.foodCards,card]});return clone(card);
     },
     updateFoodCard(id,patch){
-      keys(patch,['title','description','notes','hidden','masterLink'],'Kart değişikliği');
+      keys(patch,['title','description','notes','hidden','masterLink','trainingLink'],'Kart değişikliği');
       if(!state.foodCards.some(c=>c.id===id))fail('Kart bulunamadı.');
       return commit({...clone(state),foodCards:state.foodCards.map(c=>c.id===id?agricultureCard({...c,...patch}):c)});
     },
@@ -282,6 +284,12 @@ export function createStore(options = {}) {
       const old=state.usAgriPrograms.find(p=>p.id===id);const record=usAgriProgram({...old,...patch,id});
       if(!old&&state.usAgriPrograms.length>=MAX_ITEMS)fail('Program sınırına ulaşıldı.');
       commit({...clone(state),usAgriPrograms:old?state.usAgriPrograms.map(p=>p.id===id?record:p):[...state.usAgriPrograms,record]});return clone(record);
+    },
+    saveUSTrainingProgram(id,patch){
+      keys(patch,['custom','deleted',...USM_FIELDS],'Program değişikliği');
+      const old=state.usTrainingPrograms.find(p=>p.id===id);const record=usAgriProgram({...old,...patch,id});
+      if(!old&&state.usTrainingPrograms.length>=MAX_ITEMS)fail('Program sınırına ulaşıldı.');
+      commit({...clone(state),usTrainingPrograms:old?state.usTrainingPrograms.map(p=>p.id===id?record:p):[...state.usTrainingPrograms,record]});return clone(record);
     },
     addJobCountry(value) {
       const name=string(value,100,'Ülke adı',false).trim();
