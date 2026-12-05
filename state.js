@@ -117,8 +117,8 @@ function manualJob(value) {
 }
 
 function agricultureCard(value){
- keys(value,['id','title','description','notes'],'Tarım kartı');
- return {id:identifier(value.id),title:string(value.title,200,'Kart başlığı',false).trim(),description:string(value.description??'',50000,'Açıklama'),notes:string(value.notes??'',20000,'Not')};
+ keys(value,['id','title','description','notes','hidden','masterLink'],'Tarım kartı');
+ return {...(value.masterLink!==undefined?{masterLink:boolean(value.masterLink,'Master bağlantısı')}:{}),...(value.hidden!==undefined?{hidden:boolean(value.hidden,'Gizli kart')}:{}),id:identifier(value.id),title:string(value.title,200,'Kart başlığı',false).trim(),description:string(value.description??'',50000,'Açıklama'),notes:string(value.notes??'',20000,'Not')};
 }
 
 const USM_FIELDS=['school','program','country','usState','city','location','area','duration','application','description','notes','researchNotes','format','entry','transition','timing','contact','programUrl','applicationUrl'];
@@ -259,7 +259,7 @@ export function createStore(options = {}) {
       commit({...clone(state),agricultureCards:[...state.agricultureCards,card]});return clone(card);
     },
     updateAgricultureCard(id,patch){
-      keys(patch,['title','description','notes'],'Kart değişikliği');
+      keys(patch,['title','description','notes','hidden','masterLink'],'Kart değişikliği');
       if(!state.agricultureCards.some(c=>c.id===id))fail('Kart bulunamadı.');
       return commit({...clone(state),agricultureCards:state.agricultureCards.map(c=>c.id===id?agricultureCard({...c,...patch}):c)});
     },
@@ -271,7 +271,7 @@ export function createStore(options = {}) {
       commit({...clone(state),foodCards:[...state.foodCards,card]});return clone(card);
     },
     updateFoodCard(id,patch){
-      keys(patch,['title','description','notes'],'Kart değişikliği');
+      keys(patch,['title','description','notes','hidden','masterLink'],'Kart değişikliği');
       if(!state.foodCards.some(c=>c.id===id))fail('Kart bulunamadı.');
       return commit({...clone(state),foodCards:state.foodCards.map(c=>c.id===id?agricultureCard({...c,...patch}):c)});
     },

@@ -32,7 +32,7 @@ test('personal agriculture cards save edits, reload and round-trip through exist
  const old=s.exportBackup();delete old.state.agricultureCards;other.importBackup(old);assert.deepEqual(other.getState().agricultureCards,[]);
 });
 test('manual agriculture page starts empty and editable side panel escapes personal text',()=>{
- const html=renderManualAgriculture([]);assert.match(html,/Kart ekle/);assert.ok(!html.includes('WWOOF'));assert.ok(!html.includes('Çalışarak ve sahada öğren'));
+ const html=renderManualAgriculture([]);assert.match(html,/cards-edit/);assert.ok(!html.includes('id="agriculture-card-add"'));assert.match(renderManualAgriculture([],'agriculture',true),/Kart ekle/);assert.ok(!html.includes('WWOOF'));assert.ok(!html.includes('Çalışarak ve sahada öğren'));
  const panel=renderAgricultureCard({id:'test',title:'<script>',description:'</textarea><script>',notes:'not'});assert.match(panel,/role="dialog"/);assert.match(panel,/data-agriculture-edit="notes"/);assert.ok(!panel.includes('<script>'));
 });
 
@@ -140,4 +140,14 @@ test('livestock catalog replaces retired seeds without deleting their private st
  assert.equal(rows.find(p=>p.id==='illinois-mansc').usState,'Illinois');
  assert.ok(rows.find(p=>p.id==='illinois-mansc').duration.includes('32'));
  assert.ok(rows.find(p=>p.id==='illinois-mansc').researchNotes);
+});
+
+test('hidden cards preserve notes through reload and backup and can be shown again',()=>{
+ const m=new Map(),storage={getItem:k=>m.get(k)??null,setItem:(k,v)=>m.set(k,v)},s=createStore({storage});
+ const c=s.addAgricultureCard('Amerikada Master Agriculture');s.updateAgricultureCard(c.id,{hidden:true,notes:'Özel not',masterLink:true,title:'Yeni başlık'});
+ const copy=createStore({storage});const cards=copy.getState().agricultureCards;
+ assert.equal(cards[0].notes,'Özel not');assert.ok(!renderManualAgriculture(cards).includes('Yeni başlık'));
+ assert.match(renderManualAgriculture(cards,'agriculture',true),/Göster/);
+ const restored=createStore({storage:null});restored.importBackup(copy.exportBackup());restored.updateAgricultureCard(c.id,{hidden:false});
+ assert.match(renderManualAgriculture(restored.getState().agricultureCards),/study=us-masters/);
 });
