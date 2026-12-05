@@ -151,3 +151,14 @@ test('hidden cards preserve notes through reload and backup and can be shown aga
  const restored=createStore({storage:null});restored.importBackup(copy.exportBackup());restored.updateAgricultureCard(c.id,{hidden:false});
  assert.match(renderManualAgriculture(restored.getState().agricultureCards),/study=us-masters/);
 });
+
+test('December calendar includes verified multi-day fairs and keeps coffee separate from bakery equipment',()=>{
+ assert.ok(fairsOnDay(FOOD_FAIRS,'2026-12-18').some(f=>f.id==='gz-hotel-2026'));
+ assert.ok(fairsOnDay(FOOD_FAIRS,'2026-12-20').some(f=>f.id==='gz-hotel-2026'));
+ assert.ok(!fairsOnDay(FOOD_FAIRS,'2026-12-21').some(f=>f.id==='gz-hotel-2026'));
+ assert.ok(fairsOnDay(FOOD_FAIRS,'2026-12-27').some(f=>f.id==='cafeex-hangzhou-2026'));
+ assert.ok(!fairsOnDay(FOOD_FAIRS,'2026-12-28').some(f=>f.id==='cafeex-hangzhou-2026'));
+ assert.equal(fairMatches(FOOD_FAIRS.find(f=>f.id==='cafeex-hangzhou-2026'),'baking'),false);
+ const html=renderFoodFairs();assert.match(html,/Aralık 2026/);assert.ok(!html.includes('food-fair-intro'));assert.ok(!html.includes('Nereden başlamalı'));assert.ok(!html.includes('food-fair-checklist'));
+ assert.ok(!FOOD_FAIRS.some(f=>f.id==='hainan-wfpve-2026'));
+});

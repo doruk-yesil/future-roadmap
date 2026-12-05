@@ -1,8 +1,8 @@
 import {EU_TRAINING_PROGRAMS,euTrainingHref,isEUTrainingCard} from './eu-training-programs.js?v=20261205-europe';
 import {US_TRAINING_PROGRAMS,usTrainingHref,isUSTrainingCard} from './us-training-programs.js?v=20261205-training-final';
-import {renderFoodFairs,foodFairHref} from './food-fairs.js?v=3.8.0';
+import {renderFoodFairs,foodFairHref} from './food-fairs.js?v=20261205-fairs';
 import {isUSAgricultureMasterCard,renderUSAgricultureMasters,mergeUSAgriPrograms,createUSMasterDraft,usMasterFilters,usAgricultureMastersHref} from './us-agriculture-masters.js?v=20261205-europe';
-import {renderManualAgriculture,renderAgricultureCard,agricultureCardHref} from './manual-agriculture.js?v=20261205-europe';
+import {renderManualAgriculture,renderAgricultureCard,agricultureCardHref} from './manual-agriculture.js?v=20261205-fairs';
 import {activeSections} from './sections.js?v=3.8.0';
 import {renderAgriculture,agriHref} from './agriculture.js?v=3.8.0';
 import {renderMasters,mastersHref} from './masters.js?v=3.8.0';
@@ -44,7 +44,7 @@ function navigate(view,route=null,topic=null,choice=null,node=null){
 function readRoute(){
  const previousProduct=state.product,previousTraining=state.agriEurope?'eu':state.agriTraining?'us':null;
  const params=new URLSearchParams(location.hash.slice(1));
- state.foodFairs=params.get('fairs')==='china';state.foodFairType=params.get('equipment')||'all';state.foodFairUI={mode:params.get('display'),month:params.get('month')||'2026-11',fair:params.get('fair')};state.product=params.get('product');state.agricultureCard=params.get('card');state.agriEurope=params.get('study')==='eu-training';state.agriTraining=state.agriEurope||params.get('study')==='us-training';state.agriMasters=params.get('study')==='us-masters';state.agriMastersFrom=params.get('fromCard');state.usMasterProgram=null;if(params.get('program'))openedUSMasterPrograms.add(params.get('program'));state.usMasterFilters={...usMasterFilters(params),...(state.agriTraining?{area:(params.get('trainingArea')||'all').slice(0,200),...(state.agriEurope?{country:(params.get('trainingCountry')||'all').slice(0,100)}:{})}:{})};
+ state.foodFairs=params.get('fairs')==='china';state.foodFairType=params.get('equipment')||'all';state.foodFairUI={mode:params.get('display'),month:params.get('month')||'2026-12',fair:params.get('fair')};state.product=params.get('product');state.agricultureCard=params.get('card');state.agriEurope=params.get('study')==='eu-training';state.agriTraining=state.agriEurope||params.get('study')==='us-training';state.agriMasters=params.get('study')==='us-masters';state.agriMastersFrom=params.get('fromCard');state.usMasterProgram=null;if(params.get('program'))openedUSMasterPrograms.add(params.get('program'));state.usMasterFilters={...usMasterFilters(params),...(state.agriTraining?{area:(params.get('trainingArea')||'all').slice(0,200),...(state.agriEurope?{country:(params.get('trainingCountry')||'all').slice(0,100)}:{})}:{})};
  if(previousTraining!==(state.agriEurope?'eu':state.agriTraining?'us':null)){removedUSMaster=null;usMasterUI.drafts.clear();}
  state.job=params.get('job');state.jobFilters=jobFiltersFromParams(params);
  state.view=params.get('view')||'home';state.project=params.get('project');state.route=params.get('route');state.topic=params.get('topic');state.choice=params.get('choice');state.variant=params.get('variant');state.selected=params.get('node');state.country=COUNTRIES[params.get('country')]?params.get('country'):'all';state.editing=false;state.sidebar=false;
