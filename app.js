@@ -1,7 +1,7 @@
 import {US_TRAINING_PROGRAMS,usTrainingHref,isUSTrainingCard} from './us-training-programs.js?v=20261205-training-final';
 import {renderFoodFairs,foodFairHref} from './food-fairs.js?v=3.8.0';
-import {isUSAgricultureMasterCard,renderUSAgricultureMasters,mergeUSAgriPrograms,createUSMasterDraft,usMasterFilters,usAgricultureMastersHref} from './us-agriculture-masters.js?v=20261205-training';
-import {renderManualAgriculture,renderAgricultureCard,agricultureCardHref} from './manual-agriculture.js?v=20261205-training-final';
+import {isUSAgricultureMasterCard,renderUSAgricultureMasters,mergeUSAgriPrograms,createUSMasterDraft,usMasterFilters,usAgricultureMastersHref} from './us-agriculture-masters.js?v=20261205-popup';
+import {renderManualAgriculture,renderAgricultureCard,agricultureCardHref} from './manual-agriculture.js?v=20261205-popup';
 import {activeSections} from './sections.js?v=3.8.0';
 import {renderAgriculture,agriHref} from './agriculture.js?v=3.8.0';
 import {renderMasters,mastersHref} from './masters.js?v=3.8.0';
@@ -225,6 +225,8 @@ document.addEventListener('click',async event=>{
  case 'close-detail':if(state.product&&state.route==='china'&&state.topic==='product'&&!state.selected)location.hash=productHref();else if(state.job)location.hash=jobsHref(state.jobFilters);else navigate('route',state.route,state.topic);break;
  case 'close-product':location.hash=productHref();break;
  case 'close-job':location.hash=jobsHref(state.jobFilters);break;
+ case 'training-add-open':$('#training-add-dialog').showModal();$('#usm-new-school').focus();break;
+ case 'training-add-close':$('#training-add-dialog').close();break;
  case 'usm-edit':{const p=currentAgriPrograms().find(p=>p.id===id);if(p){usMasterUI.drafts.set(id,createUSMasterDraft(p));openedUSMasterPrograms.add(id);refresh();}break;}
  case 'usm-save':{const draft=usMasterUI.drafts.get(id);if(draft){saveAgriProgram(id,draft);usMasterUI.drafts.delete(id);refresh();toast('Program bilgileri kaydedildi.');}break;}
  case 'usm-delete':{const p=currentAgriPrograms().find(p=>p.id===id);if(p){saveAgriProgram(id,{deleted:true});removedUSMaster=id;usMasterUI.drafts.delete(id);openedUSMasterPrograms.delete(id);refresh();toast('Program silindi. Geri al düğmesiyle geri yükleyebilirsin.');}break;}
@@ -298,7 +300,7 @@ document.addEventListener('change',async event=>{
 document.addEventListener('submit',event=>{
  if(event.target.id==='agri-filters'){event.preventDefault();updateAgriFilters();return;}
  if(event.target.id==='master-filters'){event.preventDefault();updateMasterFilters();return;}
- if(event.target.id==='usm-add-form'){event.preventDefault();try{const id=crypto.randomUUID();saveAgriProgram(id,{custom:true,school:$('#usm-new-school').value.trim(),program:$('#usm-new-program').value.trim(),country:'ABD',usState:$('#usm-new-state').value.trim(),city:$('#usm-new-city').value.trim(),application:$('#usm-new-application').value});state.usMasterFilters={usState:'all',city:'all',application:'all'};history.replaceState(null,'',currentAgriHref(state.agriMastersFrom));refresh();$('#usm-new-school').focus();toast('Program eklendi.');}catch(e){toast(e.message);}return;}
+ if(event.target.id==='usm-add-form'){event.preventDefault();try{const id=crypto.randomUUID();saveAgriProgram(id,{custom:true,school:$('#usm-new-school').value.trim(),program:$('#usm-new-program').value.trim(),country:'ABD',usState:$('#usm-new-state').value.trim(),city:$('#usm-new-city').value.trim(),application:$('#usm-new-application').value});state.usMasterFilters={usState:'all',city:'all',application:'all'};history.replaceState(null,'',currentAgriHref(state.agriMastersFrom));refresh();(state.agriTraining?$('[data-action="training-add-open"]'):$('#usm-new-school'))?.focus();toast('Program eklendi.');}catch(e){toast(e.message);}return;}
  if(event.target.id==='agriculture-card-add'){event.preventDefault();try{const card=personalCardMethod('add')($('#agriculture-card-title').value);location.hash=agricultureCardHref(card.id,state.route);}catch(e){toast(e.message);}return;}
  if(event.target.id==='job-add-form'){event.preventDefault();try{const record=store.addJob($('#new-job-company').value,$('#new-job-title').value,{country:$('#new-job-country').value,workModel:$('#new-job-model').value,application:$('#new-job-application').value});history.replaceState(null,'',jobsHref());state.jobFilters=jobFiltersFromParams(new URLSearchParams());refresh();$('#new-job-company')?.focus();toast(record.company+' eklendi.');}catch(e){toast(e.message);}return;}
  if(event.target.id==='task-form'){event.preventDefault();try{store.addTask($('#task-text').value);refresh();toast('Yeni görev eklendi.');}catch(e){toast(e.message);}}
@@ -312,6 +314,7 @@ document.addEventListener('submit',event=>{
 document.addEventListener('keydown',event=>{
  if(event.key==='/'&&!['INPUT','TEXTAREA','SELECT'].includes(document.activeElement.tagName)){event.preventDefault();$('#search')?.focus();}
  if(event.key==='Escape'){
+  if($('#training-add-dialog')?.open)return;
   if($('#modal-root').children.length){$('#modal-root').innerHTML='';pendingBackup=null;}
   else if(state.editing){state.editing=false;refresh();}
   else if(state.agricultureCard)location.hash=agricultureCardHref(null,state.route);
