@@ -126,13 +126,14 @@ function render(){
  if(agricultureCard)$('#agriculture-detail-close')?.focus();
 }
 function renderChinaVisit(){
- const planner='https://cin-ziyaret-rotasi.mrgp.chatgpt.site/';
- return `<section class="collection-heading"><span class="eyebrow">ÇALIŞMA ALANIM</span><h1>Çin Ziyareti</h1><p>Etkileşimli harita, ziyaret sırası ve ulaşım seçenekleri.</p></section>
- <section class="home-grid" aria-label="Çin Ziyareti araçları">
-  <a class="route-card sage" href="${planner}" rel="noreferrer"><div class="route-card-top"><span class="route-icon">${icon('map',24)}</span><span class="route-tag">ÖZEL PLAN</span></div><h2 class="route-title">Haritayı aç</h2><p class="route-description">Haritayı yakınlaştır, numaralı durakları seç, tren ve araç seçeneklerini karşılaştır.</p><div class="route-footer"><span class="route-stat">ChatGPT hesabınla açılır</span><span class="route-open">Haritaya git ${icon('external',16)}</span></div></a>
-  <a class="route-card sand" href="${planner}#rota-detaylari" rel="noreferrer"><div class="route-card-top"><span class="route-icon">${icon('list',24)}</span><span class="route-tag">ÖZEL PLAN</span></div><h2 class="route-title">Rota detaylarını aç</h2><p class="route-description">Programları, konaklamayı, tahmini bütçeyi ve teyit bekleyen noktaları gör.</p><div class="route-footer"><span class="route-stat">ChatGPT hesabınla açılır</span><span class="route-open">Planı incele ${icon('external',16)}</span></div></a>
- </section>`;
+ return `<iframe id="china-visit-frame" title="Çin Ziyareti: harita ve rota detayları" src="./china-visit/" style="display:block;width:100%;min-height:420px;border:0;border-radius:18px;background:#f2f6f3"></iframe>`;
 }
+window.addEventListener('message',event=>{
+ const frame=$('#china-visit-frame');
+ const data=event.data;
+ if(!frame||event.origin!==location.origin||event.source!==frame.contentWindow||data?.type!=='future-china-visit:size'||!Number.isFinite(data.height))return;
+ frame.style.height=Math.max(420,Math.min(12000,Math.ceil(data.height)+2))+'px';
+});
 function renderHome(){
  return `<section class="collection-heading"><span class="eyebrow">GELECEĞİN İÇİN ÜÇ YOL</span><h1>Hangi alanda ilerlemek istersin?</h1><p>Bir alan seç; ilgilendiğin seçenekleri orada incele.</p></section><section class="home-grid three-paths" aria-label="Yol seçenekleri">${ROUTES.map(r=>`<a class="route-card ${r.tone}" href="${href(r.id)}"><div class="route-card-top"><span class="route-icon">${icon(r.icon,24)}</span><span class="route-tag">${esc(r.tag)}</span></div><h2 class="route-title">${esc(r.name)}</h2><p class="route-description">${esc(r.description)}</p><div class="route-footer"><span class="route-stat">${r.id==='career'?'İş ilanları · Master opsiyonları':r.id==='agriculture'?'Kartlarım · Açıklamalar · Notlar':'Zincir yemek sektörü'}</span><span class="route-open">Aç ${icon('arrow',18)}</span></div></a>`).join('')}</section>`;
 }
