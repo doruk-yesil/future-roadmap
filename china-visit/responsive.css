@@ -108,3 +108,12 @@
 .budget-parts{margin:0;font-size:.89rem}
 .budget-parts div{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1px 10px;padding:5px 0;border-top:1px solid var(--line)}
 .budget-parts dd{margin:0;font-weight:600;font-variant-numeric:tabular-nums}
+
+.fairs .fair-group{font-size:.94rem;margin:10px 0 5px}
+.fairs .fair-list{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 18px;padding:0;margin:0}
+.fairs .fair-list li{min-width:0;padding:7px 0;border-top:1px solid var(--line);overflow-wrap:anywhere}
+.fairs .fair-meta{color:var(--sub);font-size:.78rem}
+.fairs .fair-list h4{margin:2px 0;font-size:.93rem}
+.fairs .fair-list p{margin:0;font-size:.85rem;color:var(--sub)}
+.fairs a{color:var(--deep);text-underline-offset:2px}
+@media(max-width:580px){.fairs .fair-list{grid-template-columns:minmax(0,1fr)}}
