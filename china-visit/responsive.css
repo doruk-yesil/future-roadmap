@@ -102,3 +102,9 @@
  #detail .routelegs{margin-block-end:0}
  #detail .routelegs li:last-child{margin-block-end:0}
 }
+
+.budget .budget-caption{margin:0;color:var(--sub);font-size:.86rem}
+.budget-total{font-size:clamp(1.55rem,5vw,2rem);font-weight:750;line-height:1.2;font-variant-numeric:tabular-nums;margin:6px 0 10px}
+.budget-parts{margin:0;font-size:.89rem}
+.budget-parts div{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1px 10px;padding:5px 0;border-top:1px solid var(--line)}
+.budget-parts dd{margin:0;font-weight:600;font-variant-numeric:tabular-nums}
