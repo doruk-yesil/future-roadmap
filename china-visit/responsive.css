@@ -72,7 +72,10 @@
 .map-touch-tip,[data-touch-map] .map-mouse-tip{display:none}
 [data-touch-map] .map-touch-tip{display:inline}
 /* Leave vertical gestures to the page; Leaflet still handles two-finger gestures and +/- . */
+
 [data-touch-map] #map.leaflet-container{touch-action:pan-y}
+[data-touch-map] :is(.mapcard,#map.leaflet-container){overflow:clip}
+[data-embedded-trip],[data-embedded-trip] body{overflow:hidden}
 .top{position:relative}
 .top .lock-icon{display:inline-grid;place-items:center;width:44px;height:44px;padding:0;flex:none}
 .lock-feedback{position:absolute;right:0;top:calc(100% + 3px);z-index:2;background:#fff;border:1px solid var(--line);border-radius:8px;padding:5px 8px;font-size:.82rem;color:#932d22}

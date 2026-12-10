@@ -1,5 +1,6 @@
 'use strict';
 if (window.parent !== window) {
+  document.documentElement.setAttribute("data-embedded-trip", "");
   const page = document.querySelector('.shell') ?? document.querySelector('main');
   if (page) {
     const report = () => window.parent.postMessage(
