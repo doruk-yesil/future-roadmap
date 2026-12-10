@@ -109,7 +109,7 @@ function render(){
  const panel=Boolean(selected||choice||job||product||agricultureCard);
  const title=state.view==='home'?'Genel bakış':state.view==='route'?(state.route==='career'&&state.topic==='jobs'?'İş İlanları':state.route==='career'&&state.topic==='tech-study'?'Master opsiyonları':route?.name):({favorites:'Favorilerim',tasks:'Yapılacaklarım',search:'Haritada ara',settings:'Yedekleme & kullanım',projects:'Okul Projelerim',cv:'Ma files',chinese:'Çince öğrenme planı','china-visit':'Çin Ziyareti'})[state.view];
  document.title=`${title} · Future`;
- $('#app').className='app-shell'+(panel?' detail-open':'');
+ $('#app').className='app-shell'+(panel?' detail-open':'')+(state.view==='china-visit'?' trip-view':'');
  $('#app').innerHTML=`<aside class="sidebar ${state.sidebar?'open':''}" aria-label="Ana gezinme">
  <a class="brand" href="#view=home"><span class="brand-mark">F<span>·</span></span><span>future<span class="brand-caption">KENDİ YOLUNU ÇİZ</span></span></a>
  <div class="nav-section"><a class="nav-item ${state.view==='home'?'active':''}" href="#view=home">${icon('home')}<span>Genel bakış</span></a></div>
@@ -126,7 +126,7 @@ function render(){
  if(agricultureCard)$('#agriculture-detail-close')?.focus();
 }
 function renderChinaVisit(){
- return `<iframe id="china-visit-frame" title="Çin Ziyareti: harita ve rota detayları" src="./china-visit/?v=20261210-gurao-bonus" style="display:block;width:100%;min-height:420px;border:0;border-radius:18px;background:#f2f6f3"></iframe>`;
+ return `<iframe id="china-visit-frame" title="Çin Ziyareti: harita ve rota detayları" class="china-visit-frame" src="./china-visit/?v=20261210-china-responsive"></iframe>`;
 }
 window.addEventListener('message',event=>{
  const frame=$('#china-visit-frame');
