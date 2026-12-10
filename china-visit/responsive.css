@@ -12,8 +12,6 @@
 .map-tools{display:flex;flex-wrap:wrap;gap:6px!important}
 .map-tools button,.top .outline,.switch button,.date select{min-height:44px;touch-action:manipulation}
 .map-tools button{font-size:.86rem;padding-inline:10px}
-.map-tools .bonus-cta{background:#613680;border-color:#613680;color:white}
-.map-tools .bonus-cta:hover{background:#4e276c}
 .map-tools button[aria-pressed=true]{background:#e2eee8;border-color:#8da99b}
 #map{height:var(--map-size);min-height:0;aspect-ratio:auto}
 .mapcard.is-expanded #map{height:max(var(--map-size),calc(var(--screen-height) - 180px));max-height:940px}
@@ -23,7 +21,7 @@
 .mapbox .leaflet-control-zoom a{width:44px;height:44px;line-height:44px;font-size:23px;touch-action:manipulation}
 .mapbox .leaflet-popup-close-button{width:44px;height:44px;line-height:38px;font-size:22px}
 .mapbox .leaflet-popup-content{font-size:.88rem}
-.bonus-map-marker .bonus-star{width:44px;height:44px;display:grid;place-items:center;border-radius:50%;border:2px solid #fff;background:#704595;color:white;font-size:21px;box-shadow:0 2px 7px #0004}
+.bonus-map-marker .bonus-star{width:23px;height:23px;margin:2.5px;display:grid;place-items:center;border-radius:50%;border:1.5px solid #fff;background:#704595;color:white;font-size:12px;box-shadow:0 1px 4px #0003}
 .bonus-map-marker:focus-visible{outline:3px solid #172a20;outline-offset:2px;border-radius:50%}
 .detailnav .outline,.nav-actions .outline{min-height:44px;white-space:normal;touch-action:manipulation}
 .detailnav .outline{flex:1 1 0}
@@ -57,7 +55,6 @@
  .maphead #region{display:none}
  .maphead{padding:7px 8px}
  .map-tools button{padding-inline:8px;font-size:.81rem}
- .map-tools .bonus-cta{order:-1}
  .mapbox .geomlegend{gap:4px 9px;padding:5px 7px}
  .mapbox .geomlegend span{font-size:.69rem}
  .mapcard.is-expanded #map{height:max(var(--map-size),calc(var(--screen-height) - 155px))}
@@ -65,6 +62,5 @@
  .nav-actions a{min-height:44px;display:inline-flex;align-items:center}
  .stops{gap:6px}
 }
-.map-tools .bonus-cta span{display:inline;color:inherit;font:inherit}
 [data-short-touch-screen]{--map-size:clamp(190px,calc(var(--screen-height) - 205px),320px)}
 [data-short-touch-screen] .mapcard.is-expanded #map{height:max(calc(var(--map-size) + 44px),calc(var(--screen-height) - 112px))}
