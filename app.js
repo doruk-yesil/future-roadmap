@@ -126,7 +126,7 @@ function render(){
  if(agricultureCard)$('#agriculture-detail-close')?.focus();
 }
 function renderChinaVisit(){
- return `<iframe id="china-visit-frame" title="Çin Ziyareti: harita ve rota detayları" src="./china-visit/?v=20261206-yuan-tl" style="display:block;width:100%;min-height:420px;border:0;border-radius:18px;background:#f2f6f3"></iframe>`;
+ return `<iframe id="china-visit-frame" title="Çin Ziyareti: harita ve rota detayları" src="./china-visit/?v=20261210-gurao-bonus" style="display:block;width:100%;min-height:420px;border:0;border-radius:18px;background:#f2f6f3"></iframe>`;
 }
 window.addEventListener('message',event=>{
  const frame=$('#china-visit-frame');
