@@ -80,3 +80,7 @@
 .map-tools .map-icon:hover{background:#edf5ef}
 .map-tools .map-icon:disabled{opacity:.42;cursor:default}
 #whole{flex:none;white-space:nowrap}
+
+/* Compact the stop heading after moving its controls to the map toolbar. */
+.detail h2{margin-bottom:5px}
+.detail .subheading{margin:7px 0 6px}
