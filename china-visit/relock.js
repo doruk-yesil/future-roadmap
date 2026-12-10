@@ -1,9 +1,19 @@
-(async()=>{
- const { forgetKey }=await import('./key-store.js');
- document.querySelector('#lock-plan').addEventListener('click',async event=>{
-  const button=event.currentTarget;
+(() => {
+ const button=document.querySelector('#lock-plan');
+ const feedback=document.querySelector('#lock-feedback');
+ if(!button||!feedback)return;
+ button.addEventListener('click',async ()=>{
+  if(!window.confirm('Planı kilitlemek istediğine emin misin?\nTekrar açmak için erişim kodu gerekir.'))return;
   button.disabled=true;
-  try{await forgetKey();location.reload();}
-  catch{button.disabled=false;button.textContent='Kilitlenemedi; yeniden dene';}
+  feedback.hidden=true;
+  try {
+   const {forgetKey}=await import('./key-store.js');
+   await forgetKey();
+   location.reload();
+  } catch {
+   button.disabled=false;
+   feedback.textContent='Kilitlenemedi. Tekrar dene.';
+   feedback.hidden=false;
+  }
  });
 })();
