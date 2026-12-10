@@ -84,3 +84,11 @@
 /* Compact the stop heading after moving its controls to the map toolbar. */
 .detail h2{margin-bottom:5px}
 .detail .subheading{margin:7px 0 6px}
+
+/* Keep the route switch and departure date together in one compact row. */
+.intro.trip-filters{display:block;padding-block:8px}
+.trip-filters .filters{display:flex;align-items:center;justify-content:space-between;flex-wrap:nowrap;gap:8px}
+.trip-filters .switch{flex:none}
+.trip-filters .switch button{white-space:nowrap}
+.trip-filters .date{display:flex;align-items:center;gap:6px}
+@media(max-width:385px){.trip-filters .date-label{display:none}}
