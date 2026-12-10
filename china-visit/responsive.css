@@ -92,3 +92,13 @@
 .trip-filters .switch button{white-space:nowrap}
 .trip-filters .date{display:flex;align-items:center;gap:6px}
 @media(max-width:385px){.trip-filters .date-label{display:none}}
+
+/* On phones keep the stop name, address and transport heading visually together. */
+@media(max-width:760px){
+ #detail h2{margin-block-end:2px}
+ #detail .address{margin:1px 0 2px;line-height:1.4}
+ #detail .address span{margin-block-start:2px}
+ #detail .subheading{margin-block-start:4px}
+ #detail .routelegs{margin-block-end:0}
+ #detail .routelegs li:last-child{margin-block-end:0}
+}
