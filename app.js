@@ -126,7 +126,7 @@ function render(){
  if(agricultureCard)$('#agriculture-detail-close')?.focus();
 }
 function renderChinaVisit(){
- return `<iframe id="china-visit-frame" title="Çin Ziyareti: harita ve rota detayları" class="china-visit-frame" src="./china-visit/?v=20261210-clean-travel"></iframe>`;
+ return `<iframe id="china-visit-frame" title="Çin Ziyareti: harita ve rota detayları" class="china-visit-frame" src="./china-visit/?v=20261210-airport-card"></iframe>`;
 }
 window.addEventListener('message',event=>{
  const frame=$('#china-visit-frame');
