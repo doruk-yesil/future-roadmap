@@ -25,3 +25,14 @@
  .trip-view .view{padding:4px 0 14px!important}
  .china-visit-frame{border-radius:0}
 }
+
+/* Use the document as the single vertical scroll surface on phones. */
+@media (max-width:760px), (max-width:1000px) and (pointer:coarse){
+ .workspace .view :is(.job-list,.master-list,.product-list,.supplier-list,.food-fair-list){
+  height:auto;
+  max-height:none;
+  overflow:visible;
+  overscroll-behavior:auto;
+  scrollbar-gutter:auto;
+ }
+}

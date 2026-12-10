@@ -101,6 +101,12 @@ function currentAgriHref(id,options){return state.agriEurope?euTrainingHref(id,o
 function personalCardMethod(action,route=state.route){return store[action+(route==='food'?'FoodCard':'AgricultureCard')].bind(store);}
 function currentRoute(){return ROUTES.find(r=>r.id===state.route);}
 function button(action,label,ico,classes='quiet',attrs=''){return `<button type="button" class="button ${classes}" data-action="${action}" ${attrs}>${ico?icon(ico):''}<span>${esc(label)}</span></button>`;}
+function setSidebarOpen(open){
+ state.sidebar=open;
+ $('.sidebar')?.classList.toggle('open',open);
+ $('.mobile-scrim')?.classList.toggle('open',open);
+ $('.mobile-nav-toggle')?.setAttribute('aria-expanded',String(open));
+}
 function render(){
  const route=currentRoute();const selected=state.selected?getNode(state.selected):null;const choice=currentChoice();
  const job=state.view==='route'&&state.route==='career'&&state.topic==='jobs'&&state.job?JOBS.find(j=>j.id===state.job):null;
@@ -117,7 +123,7 @@ function render(){
  <div class="nav-section"><span class="nav-label">ÇALIŞMA ALANIM</span><a class="nav-item ${state.view==='chinese'?'active':''}" href="#view=chinese">${icon('globe')}<span>Çince öğrenme planı</span></a><a class="nav-item ${state.view==='china-visit'?'active':''}" href="#view=china-visit"${state.view==='china-visit'?' aria-current="page"':''}>${icon('map')}<span>Çin Ziyareti</span></a><a class="nav-item projects-nav-link ${state.view==='projects'?'active':''}" href="#view=projects">${icon('study')}<span>Okul Projelerim</span></a><a class="nav-item ${state.view==='cv'?'active':''}" href="#view=cv">${icon('list')}<span>Ma files</span></a><a class="nav-item ${state.view==='tasks'?'active':''}" href="#view=tasks">${icon('check')}<span>Yapılacaklarım</span><span class="nav-count">${personal.tasks.filter(t=>!t.done).length}</span></a></div>
  <div class="sidebar-bottom"><a class="nav-item" href="#view=settings">${icon('download')}<span>Yedekleme & kullanım</span></a><div class="local-note"><span class="local-dot"></span> Notların bu tarayıcıda saklanır</div></div>
  </aside><button class="mobile-scrim ${state.sidebar?'open':''}" data-action="close-menu" aria-label="Menüyü kapat"></button>${panel?'<button class="drawer-scrim" data-action="close-detail" aria-label="Panelin dışından kapat"></button>':''}
- <div class="workspace"><header class="topbar"><button class="button icon mobile-nav-toggle" data-action="menu" aria-label="Menüyü aç">${icon('menu')}</button><nav class="breadcrumbs" aria-label="Sayfa yolu"><a href="#view=home">Çalışma alanım</a><span>/</span><strong>${esc(title)}</strong></nav><div class="topbar-actions"><label class="search-box">${icon('search',18)}<input type="search" id="search" aria-label="Tüm haritada ara" placeholder="Bir fikir, şirket veya koşul ara…" value="${esc(state.query)}"><kbd>/</kbd></label><button class="button icon backup-top" data-action="export" aria-label="Yedeğini indir" title="Yedeğini indir">${icon('download')}</button></div></header>
+ <div class="workspace"><header class="topbar"><button class="button icon mobile-nav-toggle" data-action="menu" aria-label="Menüyü aç" aria-expanded="${state.sidebar}">${icon('menu')}</button><nav class="breadcrumbs" aria-label="Sayfa yolu"><a href="#view=home">Çalışma alanım</a><span>/</span><strong>${esc(title)}</strong></nav><div class="topbar-actions"><label class="search-box">${icon('search',18)}<input type="search" id="search" aria-label="Tüm haritada ara" placeholder="Bir fikir, şirket veya koşul ara…" value="${esc(state.query)}"><kbd>/</kbd></label><button class="button icon backup-top" data-action="export" aria-label="Yedeğini indir" title="Yedeğini indir">${icon('download')}</button></div></header>
  <main id="main" class="view" tabindex="-1">${state.view==='chinese'?renderChinesePlan():state.view==='china-visit'?renderChinaVisit():state.view==='home'?renderHome():state.view==='route'?renderRoute():state.view==='projects'?renderProjects(state.project):state.view==='cv'?renderCVVault(cvSummary,JOBS.find(j=>j.id===state.job),cvError):state.view==='settings'?renderSettings():state.view==='tasks'?renderTasks():renderCollection()}</main></div>${selected?renderDetail(selected):choice?renderChoiceDetail(choice):job?renderJobDetail(job,state.jobFilters):product?renderProductDetail(product):agricultureCard?renderAgricultureCard(agricultureCard,state.route):''}`;
  if(state.selected&&!state.editing){const note=$('#node-notes');if(note)note.value=nodeState(state.selected).notes||'';}
  $('.workspace').inert=panel;$('.sidebar').inert=panel;
@@ -126,7 +132,7 @@ function render(){
  if(agricultureCard)$('#agriculture-detail-close')?.focus();
 }
 function renderChinaVisit(){
- return `<iframe id="china-visit-frame" title="Çin Ziyareti: harita ve rota detayları" class="china-visit-frame" src="./china-visit/?v=20261210-stop-arrows"></iframe>`;
+ return `<iframe id="china-visit-frame" title="Çin Ziyareti: harita ve rota detayları" class="china-visit-frame" src="./china-visit/?v=20261210-mobile-scroll"></iframe>`;
 }
 window.addEventListener('message',event=>{
  const frame=$('#china-visit-frame');
@@ -218,12 +224,16 @@ function renderTasks(){
 function renderSettings(){return `<section class="collection-heading"><span class="eyebrow">SANA AİT BİR ÇALIŞMA ALANI</span><h1>Notların sende kalsın.</h1><p>Kaynaklı harita herkese açık. Notların, seçimlerin ve kişisel kart düzenlemelerin bu tarayıcıda saklanır; sunucuya gönderilmez.</p></section><section class="settings-grid"><article class="settings-block"><h2>Yedeğini indir</h2><p>Tarayıcı verilerini silmeden, cihaz değiştirmeden veya önemli düzenlemelerden sonra yedek al. Dosya notlarını, favorilerini, görevlerini, iş ilanlarını ve kart düzenlemelerini içerir.</p>${button('export','JSON yedeğini indir','download','primary')}</article><article class="settings-block"><h2>Yedeğini geri yükle</h2><p>Başka cihazda veya tarayıcıda devam etmek için yedek dosyanı yükle. Geri yükleme bu tarayıcıdaki kişisel çalışma verilerinin yerine geçer; önce mevcut yedeğin indirilir.</p>${button('import','Yedek dosyası seç','upload')}</article></section><section class="settings-block how-to"><h2>Harita nasıl kullanılır?</h2><ol><li>Ana sayfadan bir yol seç.</li><li>Bir amaç seç; kısa seçenek kartları görünür.</li><li>Bir seçeneğe tıkla; özet ve ilk adım sağda açılır. Araştırmanın tamamını, koşulları ve kaynakları istediğinde genişlet.</li><li>Bir durum seç, not ekle veya kartı göreve dönüştür.</li></ol><p>Önce amaç seçilir, ülke filtresi sonra uygulanır. Seçenekler birbirinin zorunlu ön koşulu değildir. Gerçek koşullar ve geri dönüşler araştırma kartının bağlantılarında belirtilir. Elediğin kartlar seçenek özetinde kapalı tutulur; aramada erişilebilir.</p></section><section class="settings-block"><h2>İçeriğin kapsamı</h2><p>Yazılım sektörü, tarım ve hayvancılık ile zincir yemek sektörü olmak üzere üç ana yol bulunur. İlan ve eğitim koşullarının kontrol tarihleri ilgili listelerde gösterilir.</p><p>Kişisel profil bilgileri açık sürümden çıkarıldı. Yerel notların otomatik olarak cihazlar arasında eşitlenmez.</p></section>`;}
 
 document.addEventListener('click',async event=>{
+ const link=event.target.closest('.sidebar a[href^="#"]');
+ if(state.sidebar&&link&&link.hash===location.hash){
+  event.preventDefault();setSidebarOpen(false);$('.mobile-nav-toggle')?.focus({preventScroll:true});return;
+ }
  const el=event.target.closest('[data-action]');if(!el)return;
  const action=el.dataset.action,id=el.dataset.id;
  try{
  switch(action){
- case 'menu':state.sidebar=!state.sidebar;render();break;
- case 'close-menu':state.sidebar=false;render();break;
+ case 'menu':setSidebarOpen(!state.sidebar);break;
+ case 'close-menu':setSidebarOpen(false);break;
  case 'open-choice':if(el.dataset.route)state.country='all';navigate('route',el.dataset.route||state.route,el.dataset.topic||state.topic,el.dataset.choice);break;
  case 'variant':{const p=new URLSearchParams(location.hash.slice(1));el.dataset.variant?p.set('variant',el.dataset.variant):p.delete('variant');location.hash=p.toString();break;}
  case 'task-from-step':store.addTask(el.dataset.text);toast('Aşama yapılacaklarına eklendi.');break;
@@ -334,7 +344,7 @@ document.addEventListener('keydown',event=>{
   else if(state.product&&state.route==='china'&&state.topic==='product'&&!state.selected)location.hash=productHref();
   else if(state.selected)navigate('route',state.route,state.topic,state.choice);
   else if(state.choice)navigate('route',state.route,state.topic);
-  else if(state.sidebar){state.sidebar=false;render();}
+  else if(state.sidebar){setSidebarOpen(false);}
  }
 });
 let pendingBackup;
