@@ -122,11 +122,9 @@
 #firm-count{font-size:.82rem;font-weight:500;color:var(--sub);margin-inline-start:4px}
 .stop-wrap{display:flex;min-width:0;gap:3px;align-items:stretch}
 .stop-wrap .stop{flex:1 1 auto;min-width:0;width:100%;text-align:start}
-.stop-wrap .stop small{display:block;margin-top:2px;color:var(--sub);font-size:.72rem}
 .stop-wrap.out .stop{border-style:dashed}
 .stop-wrap.out .stop:not([aria-pressed="true"]){background:transparent;color:var(--sub)}
-.stop-toggle{flex:0 0 44px;min-height:44px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);font:700 1.2rem/1 system-ui;cursor:pointer;touch-action:manipulation}
-.stop-toggle:focus-visible,.route-choice button:focus-visible{outline:2px solid #206455;outline-offset:2px}
+.route-choice button:focus-visible{outline:2px solid #206455;outline-offset:2px}
 .detail .contact{display:grid;gap:1px;font-size:.86rem;overflow-wrap:anywhere}
 .detail .contact:empty{display:none}
 .detail .contact a{color:#13598e}
