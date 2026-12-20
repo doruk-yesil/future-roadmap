@@ -6,7 +6,7 @@ const button=form.querySelector('button');
 const decode=(s)=>Uint8Array.from(atob(s.replaceAll('-','+').replaceAll('_','/')),ch=>ch.charCodeAt(0));
 let response;
 function encrypted(){
- return response??=fetch('./plan.enc.json?v=20261219-fujian-sira').then(res=>{
+ return response??=fetch('./plan.enc.json?v=20261220-rota-kartlari').then(res=>{
   if(!res.ok)throw new Error('Network error');return res.json();
  }).catch(err=>{response=null;throw err;});
 }
